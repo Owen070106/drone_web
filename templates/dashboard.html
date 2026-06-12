@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作业中心 - 无人机多模态小目标检测平台</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="dashboard-body">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-badge">UAV Platform</div>
+      <h2>多模态小目标检测</h2>
+    </div>
+    <nav class="nav-menu">
+      <a class="nav-item active" href="./dashboard.html">作业中心</a>
+      <a class="nav-item" href="./image_detection.html">图像检测</a>
+      <a class="nav-item" href="./video_detection.html">视频检测</a>
+      <a class="nav-item" href="./route_planning.html">航线规划</a>
+      <a class="nav-item" href="./dashboard.html">首页</a>
+    </nav>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <p class="section-label">默认页面</p>
+        <h1>作业中心</h1>
+      </div>
+      <div class="header-actions">
+        <a class="ghost-btn" href="./login.html">返回登录</a>
+        <button class="ghost-btn" id="stopAllBtn">停止所有任务</button>
+        <button class="primary-btn" id="openTaskModalBtn">新增任务</button>
+      </div>
+    </header>
+
+    <section class="task-panel">
+      <div class="task-panel-head">
+        <h2>任务列表</h2>
+        <p>正在执行的任务颜色更亮，暂停任务颜色更沉。</p>
+      </div>
+
+      <div class="task-center" id="taskCenter">
+        <div class="empty-state">
+          <h3>暂无任务</h3>
+          <p>点击右上角“新增任务”创建你的第一个作业。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-mask hidden" id="taskModalMask">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>新增任务</h3>
+        <button class="icon-btn" id="closeTaskModalBtn">×</button>
+      </div>
+      <form id="taskForm" class="task-form">
+        <label>
+          任务名称
+          <input type="text" name="taskName" placeholder="请输入任务名称" required />
+        </label>
+        <label>
+          执行周期
+          <select name="taskPeriod" required>
+            <option value="daily">每日</option>
+            <option value="weekly">每周</option>
+            <option value="monthly">每月</option>
+          </select>
+        </label>
+        <label>
+          开始时间
+          <input type="datetime-local" name="startTime" required />
+        </label>
+        <label>
+          结束时间
+          <input type="text" name="endTime" readonly />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="cancelTaskBtn">取消</button>
+          <button type="submit" class="primary-btn">创建任务</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

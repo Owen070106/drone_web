@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图像检测 - 无人机多模态小目标检测平台</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="dashboard-body">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-badge">UAV Platform</div>
+      <h2>多模态小目标检测</h2>
+    </div>
+    <nav class="nav-menu">
+      <a class="nav-item" href="./dashboard.html">作业中心</a>
+      <a class="nav-item active" href="./image_detection.html">图像检测</a>
+      <a class="nav-item" href="./video_detection.html">视频检测</a>
+      <a class="nav-item" href="./route_planning.html">航线规划</a>
+      <a class="nav-item" href="./dashboard.html">首页</a>
+    </nav>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <p class="section-label">算法检测</p>
+        <h1>图像检测</h1>
+      </div>
+      <div class="header-actions">
+        <a class="ghost-btn" href="./dashboard.html">返回作业中心</a>
+      </div>
+    </header>
+
+    <section class="image-detection-layout">
+      <div class="detection-card control-panel">
+        <h2>检测配置</h2>
+        <div class="upload-box">
+          <label class="upload-label">
+            导入本地图像
+            <input type="file" id="imageInput" accept="image/*" />
+          </label>
+          <p>支持 JPG、PNG、WEBP 等本地图片文件。</p>
+        </div>
+
+        <label>
+          选择检测模型
+          <select id="modelSelect">
+            <optgroup label="YOLO 系列">
+              <option>YOLOv3</option>
+              <option>YOLOv4</option>
+              <option>YOLOv5</option>
+              <option>YOLOv6</option>
+              <option>YOLOv7</option>
+              <option>YOLOv8</option>
+              <option>YOLOv9</option>
+              <option>YOLOv10</option>
+              <option>YOLOv11</option>
+            </optgroup>
+            <optgroup label="DeepSeek 系列">
+              <option>DeepSeek-VL 1.0</option>
+              <option>DeepSeek-VL 2.0</option>
+              <option>DeepSeek-Vision 1.5</option>
+            </optgroup>
+            <optgroup label="Kimi 系列">
+              <option>Kimi-Vision Lite</option>
+              <option>Kimi-Vision Pro</option>
+              <option>Kimi-Vision Max</option>
+            </optgroup>
+          </select>
+        </label>
+
+        <button class="primary-btn" id="runDetectionBtn">开始检测</button>
+        <div class="login-tip">检测结果会在右侧实时展示，并高亮框选车辆。</div>
+      </div>
+
+      <div class="detection-card result-panel">
+        <div class="result-head">
+          <h2>检测结果</h2>
+          <span class="status-pill" id="detectStatus">等待检测</span>
+        </div>
+        <div class="result-canvas-wrap">
+          <canvas id="resultCanvas"></canvas>
+          <div class="empty-state result-empty" id="resultEmpty">
+            <h3>右侧预览区域</h3>
+            <p>选择图片并点击“开始检测”后，这里将显示带框选结果的图像。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/image_detection.js"></script>
+</body>
+</html>

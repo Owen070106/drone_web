@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>无人机多模态小目标检测平台</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="bg-media-wrap" aria-hidden="true">
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="/static/img/login-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <main class="auth-shell">
+    <section class="brand-panel">
+      <div class="brand-badge">UAV Multi-Modal Detection</div>
+      <h1>无人机多模态小目标检测与可靠性展示平台</h1>
+      <p>面向高空交通场景，聚焦十字路口、车辆与行人的检测、评估与结果展示。</p>
+      <div class="feature-list">
+        <div>高空巡检</div>
+        <div>多模态融合</div>
+        <div>算法可靠性</div>
+      </div>
+    </section>
+
+    <section class="login-card">
+      <h2>欢迎登录</h2>
+      <p>请输入账号信息以进入作业中心</p>
+      <form id="loginForm">
+        <label>
+          用户名
+          <input type="text" placeholder="请输入用户名" required />
+        </label>
+        <label>
+          密码
+          <input type="password" placeholder="请输入密码" required />
+        </label>
+        <button type="submit">登录系统</button>
+      </form>
+      <div class="login-tip">简约 · 高级 · 专注于无人机检测展示</div>
+    </section>
+  </main>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
