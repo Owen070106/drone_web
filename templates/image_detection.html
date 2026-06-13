@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图像检测 - 无人机多模态小目标检测平台</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="dashboard-body">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-badge">UAV Platform</div>
+      <h2>多模态小目标检测</h2>
+    </div>
+    <nav class="nav-menu">
+      <a class="nav-item" href="/dashboard">作业中心</a>
+      <a class="nav-item active" href="/image-detection">图像检测</a>
+      <a class="nav-item" href="/route-planning">航线规划</a>
+      <a class="nav-item" href="/dashboard">首页</a>
+    </nav>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <p class="section-label">算法检测</p>
+        <h1>滑坡检测分析</h1>
+      </div>
+      <div class="header-actions">
+        <a class="ghost-btn" href="/dashboard">返回作业中心</a>
+      </div>
+    </header>
+
+    <section class="image-detection-layout">
+      <div class="detection-card control-panel">
+        <h2>检测配置</h2>
+        <div class="upload-box">
+          <label class="upload-label">
+            导入本地图像
+            <input type="file" id="imageInput" accept="image/*" />
+          </label>
+          <p>支持 JPG、PNG、WEBP 等本地图片文件。</p>
+        </div>
+
+        <label>
+          选择检测模型
+          <select id="modelSelect">
+            <option value="PPMamba" selected>PPMamba</option>
+            <option value="UNetFormer">UNetFormer</option>
+            <option value="RS3Mamba">RS3Mamba</option>
+            <option value="PyramidMamba">PyramidMamba</option>
+            <option value="UNet">UNet</option>
+            <option value="MAResUNet">MAResUNet</option>
+            <option value="DeepLabv3">DeepLabv3</option>
+            <option value="ABCNet">ABCNet</option>
+          </select>
+        </label>
+
+        <div class="params-panel">
+          <h3>检测参数</h3>
+          
+          <div class="param-group">
+            <label class="param-label">
+              置信度阈值
+              <span class="param-value" id="confidenceThresholdValue">0.5</span>
+            </label>
+            <input type="range" id="confidenceThreshold" min="0.1" max="0.9" step="0.05" value="0.5" />
+            <div class="param-range-labels">
+              <span>0.1</span>
+              <span>0.9</span>
+            </div>
+          </div>
+
+          <div class="param-group">
+            <label class="param-label">
+              热力图透明度
+              <span class="param-value" id="heatmapOpacityValue">0.5</span>
+            </label>
+            <input type="range" id="heatmapOpacity" min="0.1" max="0.9" step="0.05" value="0.5" />
+            <div class="param-range-labels">
+              <span>0.1</span>
+              <span>0.9</span>
+            </div>
+          </div>
+
+          <div class="param-group">
+            <label class="param-label">
+              最小区域面积
+              <span class="param-value" id="minAreaValue">100</span>
+            </label>
+            <input type="range" id="minArea" min="10" max="500" step="10" value="100" />
+            <div class="param-range-labels">
+              <span>10</span>
+              <span>500</span>
+            </div>
+          </div>
+
+          <button class="primary-btn" id="resetParamsBtn">重置参数</button>
+        </div>
+
+        <button class="primary-btn" id="runDetectionBtn" style="margin-top: 1rem;">开始检测</button>
+        <div class="login-tip">检测结果会实时展示，并提供热力图和定量分析。</div>
+      </div>
+
+      <div class="result-container">
+        <div class="detection-card result-panel">
+          <div class="result-head">
+            <h2>检测结果预览</h2>
+            <span class="status-pill" id="detectStatus">等待检测</span>
+          </div>
+          
+          <div class="result-tabs">
+            <button class="tab-btn active" data-tab="original">原始图像</button>
+            <button class="tab-btn" data-tab="segmentation">分割结果</button>
+            <button class="tab-btn" data-tab="heatmap">热力图</button>
+            <button class="tab-btn" data-tab="contour">轮廓检测</button>
+          </div>
+
+          <div class="result-canvas-wrap">
+            <canvas id="resultCanvas"></canvas>
+            <div class="empty-state result-empty" id="resultEmpty">
+              <h3>右侧预览区域</h3>
+              <p>选择图片并点击"开始检测"后，这里将显示检测结果。</p>
+            </div>
+          </div>
+          
+          <div class="opacity-control">
+            <label class="opacity-label">
+              分割叠加透明度
+              <span class="opacity-value" id="maskOpacityValue">0.4</span>
+            </label>
+            <input type="range" id="maskOpacity" min="0.1" max="0.9" step="0.05" value="0.4" />
+            <div class="opacity-range-labels">
+              <span>0.1</span>
+              <span>0.9</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detection-card analysis-panel">
+          <h2>定量分析报告</h2>
+          <div class="analysis-grid">
+            <div class="analysis-card">
+              <div class="analysis-icon">📊</div>
+              <div class="analysis-content">
+                <div class="analysis-label">滑坡面积占比</div>
+                <div class="analysis-value" id="percentage">-</div>
+              </div>
+            </div>
+            <div class="analysis-card">
+              <div class="analysis-icon">✅</div>
+              <div class="analysis-content">
+                <div class="analysis-label">平均置信度</div>
+                <div class="analysis-value" id="confidence">-</div>
+              </div>
+            </div>
+            <div class="analysis-card">
+              <div class="analysis-icon">📍</div>
+              <div class="analysis-content">
+                <div class="analysis-label">检测区域数量</div>
+                <div class="analysis-value" id="regions">-</div>
+              </div>
+            </div>
+            <div class="analysis-card">
+              <div class="analysis-icon">📈</div>
+              <div class="analysis-content">
+                <div class="analysis-label">最大区域面积</div>
+                <div class="analysis-value" id="maxArea">-</div>
+              </div>
+            </div>
+            <div class="analysis-card">
+              <div class="analysis-icon">🔢</div>
+              <div class="analysis-content">
+                <div class="analysis-label">滑坡像素数</div>
+                <div class="analysis-value" id="pixels">-</div>
+              </div>
+            </div>
+            <div class="analysis-card">
+              <div class="analysis-icon">🎯</div>
+              <div class="analysis-content">
+                <div class="analysis-label">区域置信度</div>
+                <div class="analysis-value" id="avgConfidence">-</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="analysis-summary">
+            <h3>检测结论</h3>
+            <p id="summaryText">等待检测完成...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/image_detection.js"></script>
+</body>
+</html>

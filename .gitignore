@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+venv/
+env/
+.env/
+
+# Model weights
+model_weights/
+*.ckpt
+*.pt
+
+# Logs
+logs/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Third-party libraries (should be installed via pip)
+mamba/
+causal-conv1d/
+
+# Build artifacts
+build/
+*.so
+*.egg-info/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/

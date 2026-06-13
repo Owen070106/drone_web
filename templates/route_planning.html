@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>航线规划 - 无人机多模态小目标检测平台</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="dashboard-body">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-badge">UAV Platform</div>
+      <h2>多模态小目标检测</h2>
+    </div>
+    <nav class="nav-menu">
+      <a class="nav-item" href="/dashboard">作业中心</a>
+      <a class="nav-item" href="/image-detection">图像检测</a>
+      <a class="nav-item active" href="/route-planning">航线规划</a>
+      <a class="nav-item" href="/dashboard">首页</a>
+    </nav>
+  </aside>
+
+  <main class="dashboard-main route-main">
+    <header class="dashboard-header">
+      <div>
+        <p class="section-label">任务调度</p>
+        <h1>航线规划</h1>
+      </div>
+      <div class="header-actions">
+        <a class="ghost-btn" href="./dashboard.html">返回作业中心</a>
+      </div>
+    </header>
+
+    <section class="route-layout">
+      <div class="route-map-card">
+        <div class="route-map-head">
+          <h2>地图规划区域</h2>
+          <div class="map-tools">
+            <button class="ghost-btn small-btn" type="button" id="toggleMapTypeBtn">切换图层</button>
+            <button class="ghost-btn small-btn" type="button" id="clearMapBtn">清空标记</button>
+          </div>
+        </div>
+        <div class="map-layer-panel">
+          <button type="button" class="layer-chip active" data-layer="normal">标准图层</button>
+          <button type="button" class="layer-chip" data-layer="satellite">卫星图层</button>
+        </div>
+        <div class="map-frame" id="amapContainer">
+          <div class="map-placeholder" id="mapPlaceholder">
+            <div class="map-badge">AMap</div>
+            <h3>高德地图接入中</h3>
+            <p>这里将展示地图、目标点、返航点与规划路线。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-form-card">
+        <div class="route-form-head">
+          <h2>无人机任务配置</h2>
+          <p>系统可自动获取用户当前位置，也可手动输入地址并同步更新地图。</p>
+        </div>
+
+        <form id="routeForm" class="route-form">
+          <label>
+            任务名称
+            <input type="text" name="missionName" placeholder="例如：十字路口巡检" required />
+          </label>
+
+          <label>
+            目标地址
+            <input type="text" name="targetAddress" id="targetAddress" placeholder="请输入目标地址" required />
+          </label>
+
+          <div class="route-location-actions">
+            <button type="button" class="ghost-btn small-btn" id="locateMeBtn">自动获取我的位置</button>
+            <span class="location-hint" id="locationHint">尚未获取当前位置</span>
+          </div>
+
+          <div class="route-grid-2">
+            <label>
+              去多长时间（分钟）
+              <input type="number" name="durationMin" min="1" value="30" required />
+            </label>
+            <label>
+              返航时间
+              <input type="text" name="returnTime" readonly />
+            </label>
+          </div>
+
+          <div class="route-grid-2">
+            <label>
+              起飞时间
+              <input type="datetime-local" name="takeoffTime" required />
+            </label>
+            <label>
+              预计返航时间
+              <input type="text" name="estimatedReturnTime" readonly />
+            </label>
+          </div>
+
+          <label>
+            任务备注
+            <textarea name="missionNote" rows="4" placeholder="可填写天气要求、飞行高度、关注目标类型等"></textarea>
+          </label>
+
+          <div class="route-options">
+            <label><input type="checkbox" checked /> 自动避障</label>
+            <label><input type="checkbox" checked /> 低电量自动返航</label>
+            <label><input type="checkbox" /> 任务完成推送</label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="ghost-btn">保存草稿</button>
+            <button type="submit" class="primary-btn">创建航线任务</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window._AMapSecurityConfig = {
+      securityJsCode: "d285e0721bd05180fa72b8addb940883"
+    };
+  </script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=2c9f08de3dfaf71d098c1860aca0ce3b"></script>
+  <script src="/static/js/route_planning.js"></script>
+</body>
+</html>
